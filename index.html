@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rada Success 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, #ff758c, #ff7eb3);
+  }
+
+  /* Floating hearts background */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 32px; /* increased size */
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.9);
+    padding: 40px; /* increased padding */
+    border-radius: 25px;
+    text-align: center;
+    width: 380px; /* increased width */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    z-index: 10;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  p {
+    font-size: 20px;
+  }
+
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #adb5bd;
+    position: absolute;
+  }
+
+  /* Heart explosion */
+  .boom {
+    position: absolute;
+    font-size: 28px;
+    animation: explode 1.5s ease-out forwards;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2) translateY(-150px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Rada Success 😌💖💘💞</h1>
+  <p>Will you be my Valentine? 💕💓💗</p>
+  <button id="yes">YES 💖💘</button>
+  <button id="no">NO 🙄</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const card = document.getElementById("card");
+
+  // Dancing NO button
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // YES click explosion
+  yesBtn.addEventListener("click", () => {
+    card.innerHTML = `
+      <h1>Eeh 😍💖💘💞</h1>
+      <p>Hakuna kuhepa boyz, lazima ungekubali 💕💓💗❤️</p>
+    `;
+
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.className = "boom";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1500);
+    }
+  });
+
+  // Floating background hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+  }, 400);
+</script>
+
+</body>
